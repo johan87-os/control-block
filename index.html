@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Block - Seguridad en tus manos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Pantalla de Inicio */
+        .pantalla-inicio {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6B46C1 0%, #7C3AED 50%, #8B5CF6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .icono-escudo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+        }
+
+        .titulo-app {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .eslogan {
+            font-size: 1.3em;
+            color: #E9D5FF;
+        }
+
+        .botones-principales {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .boton {
+            padding: 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .boton:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .boton-emergencia {
+            background: white;
+            color: #6B46C1;
+            padding: 40px;
+            font-size: 1.5em;
+        }
+
+        .boton-emergencia.activo {
+            background: #DC2626;
+            color: white;
+            animation: pulso 1s infinite;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .boton-reportar {
+            background: white;
+            color: #6B46C1;
+        }
+
+        .boton-mapa {
+            background: #7C3AED;
+            color: white;
+        }
+
+        .icono-boton {
+            display: block;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .pie-pagina {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Pantalla de Reporte */
+        .pantalla-reporte {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6B46C1 0%, #7C3AED 100%);
+            padding: 20px;
+        }
+
+        .contenedor-formulario {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .boton-volver {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .boton-volver:hover {
+            text-decoration: underline;
+        }
+
+        .tarjeta-formulario {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .titulo-formulario {
+            color: #6B46C1;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .grupo-campo {
+            margin-bottom: 25px;
+        }
+
+        .etiqueta-campo {
+            display: block;
+            color: #6B46C1;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .campo-entrada {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #DDD6FE;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .campo-entrada:focus {
+            outline: none;
+            border-color: #7C3AED;
+        }
+
+        textarea.campo-entrada {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .boton-enviar {
+            width: 100%;
+            background: #DC2626;
+            color: white;
+            padding: 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .boton-enviar:hover {
+            background: #B91C1C;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .nota-informativa {
+            margin-top: 20px;
+            padding: 15px;
+            background: #F3F4F6;
+            border-radius: 12px;
+            font-size: 0.9em;
+            color: #6B46C1;
+        }
+
+        /* Pantalla de Mapa */
+        .pantalla-mapa {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6B46C1 0%, #7C3AED 100%);
+            padding: 20px;
+        }
+
+        .contenedor-mapa {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tarjeta-mapa {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .titulo-mapa {
+            color: #6B46C1;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .area-mapa {
+            background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+            border-radius: 20px;
+            height: 400px;
+            margin-bottom: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .marcador-alerta {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #DC2626;
+            border-radius: 50%;
+            animation: latido 2s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        .info-mapa {
+            text-align: center;
+            color: #6B46C1;
+            position: relative;
+            z-index: 10;
+        }
+
+        .icono-mapa {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+
+        .titulo-seccion {
+            color: #6B46C1;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .lista-reportes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tarjeta-reporte {
+            background: linear-gradient(90deg, #F3F4F6 0%, white 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #DC2626;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .tarjeta-reporte:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transform: translateX(5px);
+        }
+
+        .encabezado-reporte {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tipo-reporte {
+            color: #6B46C1;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .estado-reporte {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .estado-activo {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .estado-verificado {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .detalle-reporte {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6B46C1;
+            font-size: 0.95em;
+            margin: 5px 0;
+        }
+
+        .boton-detalle {
+            margin-top: 10px;
+            background: #7C3AED;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .boton-detalle:hover {
+            background: #6B46C1;
+        }
+
+        /* Botón flotante */
+        .boton-flotante {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #7C3AED;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .boton-flotante:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+        }
+
+        .boton-flotante.activo {
+            background: #DC2626;
+            animation: pulso 1s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .titulo-app {
+                font-size: 2em;
+            }
+
+            .eslogan {
+                font-size: 1em;
+            }
+
+            .area-mapa {
+                height: 300px;
+            }
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        .visible {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Inicio -->
+    <div class="pantalla-inicio" id="pantallaInicio">
+        <div class="logo-container">
+            <div class="icono-escudo">🛡️</div>
+            <h1 class="titulo-app">CONTROL BLOCK</h1>
+            <p class="eslogan">"Pensamos en ti"</p>
+        </div>
+
+        <div class="botones-principales">
+            <button class="boton boton-emergencia" id="botonEmergencia" onclick="activarAlarma()">
+                <span class="icono-boton">🚨</span>
+                BOTÓN DE EMERGENCIA
+            </button>
+
+            <button class="boton boton-reportar" onclick="mostrarReporte()">
+                <span class="icono-boton">📍</span>
+                Reportar Incidente
+            </button>
+
+            <button class="boton boton-mapa" onclick="mostrarMapa()">
+                <span class="icono-boton">🗺️</span>
+                Ver Mapa de Alertas
+            </button>
+        </div>
+
+        <div class="pie-pagina">
+            <p>Protección de calidad al alcance de tus manos</p>
+        </div>
+    </div>
+
+    <!-- Pantalla de Reporte -->
+    <div class="pantalla-reporte" id="pantallaReporte">
+        <div class="contenedor-formulario">
+            <button class="boton-volver" onclick="mostrarInicio()">← Volver</button>
+
+            <div class="tarjeta-formulario">
+                <h2 class="titulo-formulario">Reportar Incidente</h2>
+
+                <div class="grupo-campo">
+                    <label class="etiqueta-campo">Tipo de Incidente</label>
+                    <select class="campo-entrada" id="tipoIncidente">
+                        <option value="">Seleccionar...</option>
+                        <option value="Robo">Robo en progreso</option>
+                        <option value="Robo de vehículo">Robo de vehículo</option>
+                        <option value="Asalto">Asalto</option>
+                        <option value="Sospechoso">Actividad sospechosa</option>
+                        <option value="Emergencia">Emergencia general</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label class="etiqueta-campo">Descripción</label>
+                    <textarea class="campo-entrada" id="descripcion" placeholder="Describe lo que está ocurriendo..."></textarea>
+                </div>
+
+                <div class="grupo-campo">
+                    <label class="etiqueta-campo">📍 Ubicación (opcional)</label>
+                    <input type="text" class="campo-entrada" id="ubicacion" placeholder="Se usará tu ubicación actual si está vacío">
+                </div>
+
+                <button class="boton-enviar" onclick="enviarReporte()">
+                    ⚠️ ENVIAR REPORTE AHORA
+                </button>
+
+                <div class="nota-informativa">
+                    <strong>Nota:</strong> Tu reporte será enviado inmediatamente a las autoridades y 
+                    usuarios cercanos. En caso de emergencia, también llama al 105 (Policía) o 116 (Bomberos).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Mapa -->
+    <div class="pantalla-mapa" id="pantallaMapa">
+        <div class="contenedor-mapa">
+            <button class="boton-volver" onclick="mostrarInicio()">← Volver</button>
+
+            <div class="tarjeta-mapa">
+                <h2 class="titulo-mapa">Mapa de Alertas en Tiempo Real</h2>
+
+                <div class="area-mapa" id="areaMapa">
+                    <div class="info-mapa">
+                        <div class="icono-mapa">📍</div>
+                        <p><strong>Mapa Interactivo</strong></p>
+                        <p id="contadorAlertas">Visualizando 2 alertas activas</p>
+                    </div>
+                </div>
+
+                <h3 class="titulo-seccion">Reportes Recientes</h3>
+                <div class="lista-reportes" id="listaReportes">
+                    <!-- Los reportes se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante -->
+    <button class="boton-flotante" id="botonFlotante" onclick="activarAlarma()">
+        🔔
+    </button>
+
+    <script>
+        // Variables globales
+        let alarmaActiva = false;
+        let audioContext = null;
+        let oscillator = null;
+        let gainNode = null;
+        let reportes = [
+            { id: 1, tipo: 'Robo', ubicacion: 'Av. Principal 123', hora: '10:30 AM', estado: 'Activo' },
+            { id: 2, tipo: 'Sospechoso', ubicacion: 'Calle Los Olivos', hora: '09:15 AM', estado: 'Verificado' }
+        ];
+
+        // Función para reproducir sonido de alarma
+        function reproducirAlarma() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            oscillator = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+
+            // Alternar frecuencias para efecto de sirena
+            let tiempo = audioContext.currentTime;
+            for (let i = 0; i < 20; i++) {
+                oscillator.frequency.setValueAtTime(800, tiempo);
+                oscillator.frequency.setValueAtTime(400, tiempo + 0.25);
+                tiempo += 0.5;
+            }
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 10);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 10);
+        }
+
+        // Función para detener alarma
+        function detenerAlarma() {
+            if (oscillator) {
+                try {
+                    oscillator.stop();
+                } catch (e) {
+                    // Ya está detenido
+                }
+                oscillator = null;
+            }
+        }
+
+        // Función para activar/desactivar alarma
+        function activarAlarma() {
+            const botonEmergencia = document.getElementById('botonEmergencia');
+            const botonFlotante = document.getElementById('botonFlotante');
+
+            if (!alarmaActiva) {
+                alarmaActiva = true;
+                reproducirAlarma();
+                botonEmergencia.classList.add('activo');
+                botonFlotante.classList.add('activo');
+                botonEmergencia.innerHTML = '<span class="icono-boton">🔔</span>ALARMA ACTIVA';
+                alert('🚨 ¡ALERTA ACTIVADA!\n\nAutoridades notificadas\nTu ubicación ha sido compartida');
+            } else {
+                alarmaActiva = false;
+                detenerAlarma();
+                botonEmergencia.classList.remove('activo');
+                botonFlotante.classList.remove('activo');
+                botonEmergencia.innerHTML = '<span class="icono-boton">🚨</span>BOTÓN DE EMERGENCIA';
+            }
+        }
+
+        // Funciones de navegación
+        function mostrarInicio() {
+            document.getElementById('pantallaInicio').style.display = 'flex';
+            document.getElementById('pantallaReporte').style.display = 'none';
+            document.getElementById('pantallaMapa').style.display = 'none';
+            document.getElementById('botonFlotante').style.display = 'none';
+        }
+
+        function mostrarReporte() {
+            document.getElementById('pantallaInicio').style.display = 'none';
+            document.getElementById('pantallaReporte').style.display = 'block';
+            document.getElementById('pantallaMapa').style.display = 'none';
+            document.getElementById('botonFlotante').style.display = 'flex';
+        }
+
+        function mostrarMapa() {
+            document.getElementById('pantallaInicio').style.display = 'none';
+            document.getElementById('pantallaReporte').style.display = 'none';
+            document.getElementById('pantallaMapa').style.display = 'block';
+            document.getElementById('botonFlotante').style.display = 'flex';
+            cargarReportes();
+            crearMarcadores();
+        }
+
+        // Función para enviar reporte
+        function enviarReporte() {
+            const tipo = document.getElementById('tipoIncidente').value;
+            const descripcion = document.getElementById('descripcion').value;
+            const ubicacion = document.getElementById('ubicacion').value;
+
+            if (!tipo || !descripcion) {
+                alert('⚠️ Por favor completa todos los campos obligatorios');
+                return;
+            }
+
+            const nuevoReporte = {
+                id: reportes.length + 1,
+                tipo: tipo,
+                ubicacion: ubicacion || 'Ubicación actual',
+                hora: new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }),
+                estado: 'Activo'
+            };
+
+            reportes.unshift(nuevoReporte);
+
+            // Limpiar formulario
+            document.getElementById('tipoIncidente').value = '';
+            document.getElementById('descripcion').value = '';
+            document.getElementById('ubicacion').value = '';
+
+            // Reproducir alarma
+            reproducirAlarma();
+
+            alert('✅ ¡Reporte enviado exitosamente!\n\n' +
+                  '• Autoridades notificadas\n' +
+                  '• Usuarios cercanos alertados\n' +
+                  '• Tu ubicación ha sido compartida');
+
+            mostrarMapa();
+        }
+
+        // Función para cargar reportes en el mapa
+        function cargarReportes() {
+            const listaReportes = document.getElementById('listaReportes');
+            const contadorAlertas = document.getElementById('contadorAlertas');
+
+            listaReportes.innerHTML = '';
+            contadorAlertas.textContent = `Visualizando ${reportes.length} alertas activas`;
+
+            reportes.forEach(reporte => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'tarjeta-reporte';
+                tarjeta.innerHTML = `
+                    <div class="encabezado-reporte">
+                        <span style="font-size: 1.2em;">⚠️</span>
+                        <span class="tipo-reporte">${reporte.tipo}</span>
+                        <span class="estado-reporte ${reporte.estado === 'Activo' ? 'estado-activo' : 'estado-verificado'}">
+                            ${reporte.estado}
+                        </span>
+                    </div>
+                    <div class="detalle-reporte">
+                        <span>📍</span>
+                        <span>${reporte.ubicacion}</span>
+                    </div>
+                    <div class="detalle-reporte">
+                        <span>🕐</span>
+                        <span>${reporte.hora}</span>
+                    </div>
+                    <button class="boton-detalle" onclick="verDetalleReporte(${reporte.id})">
+                        Ver detalles
+                    </button>
+                `;
+                listaReportes.appendChild(tarjeta);
+            });
+        }
+
+        // Función para crear marcadores en el mapa
+        function crearMarcadores() {
+            const areaMapa = document.getElementById('areaMapa');
+            // Limpiar marcadores anteriores excepto el info-mapa
+            const marcadoresAnteriores = areaMapa.querySelectorAll('.marcador-alerta');
+            marcadoresAnteriores.forEach(m => m.remove());
+
+            reportes.forEach((reporte, index) => {
+                const marcador = document.createElement('div');
+                marcador.className = 'marcador-alerta';
+                marcador.style.top = `${30 + index * 15}%`;
+                marcador.style.left = `${40 + index * 10}%`;
+                areaMapa.insertBefore(marcador, areaMapa.firstChild);
+            });
+        }
+
+        // Función para ver detalle de reporte
+        function verDetalleReporte(id) {
+            const reporte = reportes.find(r => r.id === id);
+            if (reporte) {
+                alert(`📋 DETALLE DEL REPORTE\n\n` +
+                      `Tipo: ${reporte.tipo}\n` +
+                      `Ubicación: ${reporte.ubicacion}\n` +
+                      `Hora: ${reporte.hora}\n` +
+                      `Estado: ${reporte.estado}\n\n` +
+                      `Las autoridades han sido notificadas.`);
+            }
+        }
+
+        // Inicializar la aplicación
+        window.onload = function() {
+            mostrarInicio();
+        };
+    </script>
+</body>
+</html>
